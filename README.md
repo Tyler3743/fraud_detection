@@ -1,8 +1,8 @@
 # Phát hiện Giao dịch Rửa tiền (Anti-Money Laundering) bằng Kết hợp Đặc trưng Nhân quả và Học sâu Đồ thị (Hybrid SSL EdgeSAGE+LSTM + GBDT & Late Fusion)
 
-Dự án xây dựng hệ thống phát hiện giao dịch rửa tiền (cấp độ cạnh / giao dịch) trên bộ dữ liệu tổng hợp quy mô lớn **IBM AMLworld (`HI-Small`)** gồm **5.078.345 giao dịch**, **515.088 tài khoản** thuộc **30.470 ngân hàng**, với tỷ lệ nhãn dương tính chỉ **0,102%** (5.177 giao dịch rửa tiền).
+Dự án xây dựng hệ thống phát hiện giao dịch rửa tiền (cấp độ cạnh / giao dịch) trên bộ dữ liệu tổng hợp quy mô lớn **IBM AMLworld (`HI-Small`)** gồm **5.078.345 giao dịch**, **515.088 tài khoản** thuộc **30.470 ngân hàng**, với tỷ lệ nhãn positive chỉ **0,102%** (5.177 giao dịch rửa tiền).
 
-Bằng cách kết hợp **90 đặc trưng bảng nhân quả (`as-of`)**, **tiền huấn luyện tự giám sát trên đồ thị đa cạnh có hướng tích hợp chuỗi thời gian (`EdgeSAGE + 2-layer LSTM`)**, **GBDT được tinh chỉnh qua Successive Halving + quy tắc 1-SE**, và **Late Fusion Stacking trên không gian log-odds**, hệ thống đạt:
+Bài toán thực hiện 4 lần chạy seed để thu kết quả, thuật toán kết hợp **90 đặc trưng bảng nhân quả (`as-of`)**, **tiền huấn luyện tự giám sát trên đồ thị đa cạnh có hướng tích hợp chuỗi thời gian (`EdgeSAGE + 2-layer LSTM`)**, **GBDT được tinh chỉnh qua Successive Halving + quy tắc 1-SE**, và **Late Fusion Stacking trên không gian log-odds**, hệ thống đạt:
 
 - **Late Fusion (`V0_lgb + V1e_lgb + V0_xgb + sage_lstm`)**: **F1-minority = 71,83 ± 0,60%** | **F1@0.5 = 69,63 ± 0,89%** | **PR-AUC = 70,83 ± 0,52%** (4 seed trên tập `test` của `HI-Small`).
 - **Mô hình Hybrid đơn lẻ tốt nhất (`edge_emb_xgb`, `emb_dim=16`)**: **F1-minority = 70,57 ± 0,53%** | **PR-AUC = 70,79 ± 0,48%** | **Recall@FPR=1% = 86,94%** | **Precision@1000 = 92,48%**.
