@@ -8,9 +8,10 @@ paper/
 IBM AML paper/
 *.csv
 .idea/
-.*pdf
+*.pdf
 *.docx
 *.pdfleaky/*.parquet
 leaky/*.parquet
 *.zip
 *.npy
+*.pptx
